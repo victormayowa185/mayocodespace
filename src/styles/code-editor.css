@@ -1,0 +1,280 @@
+/* src/styles/code-editor.css */
+.code-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-white);
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: 'Mulish', sans-serif;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.dark-mode.code-editor {
+  background: #1e1e1e;
+  border-color: var(--border-dark);
+  box-shadow: var(--shadow-dark);
+}
+
+/* Editor Header */
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: 60px;
+  background: var(--bg-light);
+  border-bottom: 1px solid var(--border);
+}
+
+.dark-mode .editor-header {
+  background: #252525;
+  border-bottom-color: var(--border-dark);
+}
+
+/* Editor Tabs */
+.editor-tabs {
+  display: flex;
+  gap: 10px;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.3s;
+  font-family: 'Mulish', sans-serif;
+}
+
+.tab-btn:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: white;
+}
+
+.tab-icon {
+  font-size: 1rem;
+}
+
+/* Editor Controls */
+.editor-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.control-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-white);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 1.2rem;
+}
+
+.dark-mode .control-btn {
+  background: #333;
+  border-color: var(--border-dark);
+  color: var(--text-light);
+}
+
+.control-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+/* Editor Content */
+.editor-content {
+  flex: 1;
+  min-height: 0; /* Important for Monaco Editor */
+}
+
+/* Monaco Editor Customization */
+.monaco-editor {
+  border-radius: 0 0 12px 12px;
+}
+
+.monaco-editor .margin {
+  background: transparent !important;
+}
+
+/* Monaco Editor Scrollbar Styling */
+.monaco-editor .scroll-decoration {
+  box-shadow: none !important;
+}
+
+.monaco-editor .monaco-scrollable-element .scrollbar.vertical .slider {
+  background: rgba(0, 122, 204, 0.3) !important;
+  border-radius: 4px;
+}
+
+.monaco-editor .monaco-scrollable-element .scrollbar.horizontal .slider {
+  background: rgba(0, 122, 204, 0.3) !important;
+  border-radius: 4px;
+}
+
+/* Monaco Editor Override Variables */
+:root {
+  --monaco-bg: var(--bg-white);
+  --monaco-text: var(--text-primary);
+  --monaco-border: var(--border);
+}
+
+.dark-mode {
+  --monaco-bg: #1e1e1e;
+  --monaco-text: #d4d4d4;
+  --monaco-border: var(--border-dark);
+}
+
+/* Status Bar (Optional) */
+.editor-status {
+  padding: 8px 20px;
+  background: var(--bg-light);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.dark-mode .editor-status {
+  background: #252525;
+  border-top-color: var(--border-dark);
+  color: #888;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .editor-header {
+    padding: 0 15px;
+    height: 50px;
+  }
+  
+  .tab-btn {
+    padding: 8px 15px;
+    font-size: 0.85rem;
+  }
+  
+  .control-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .editor-header {
+    flex-direction: column;
+    height: auto;
+    padding: 10px;
+    gap: 10px;
+  }
+  
+  .editor-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .tab-btn {
+    flex: 1;
+    justify-content: center;
+  }
+  
+  .tab-btn span {
+    display: none; /* Hide text on mobile */
+  }
+  
+  .tab-icon {
+    font-size: 1.2rem;
+  }
+  
+  .editor-controls {
+    width: 100%;
+    justify-content: space-around;
+  }
+  
+  .control-btn {
+    flex: 1;
+    max-width: 60px;
+  }
+}
+
+/* Monaco Editor Theme Overrides */
+/* Light theme adjustments */
+.light .monaco-editor .cursor {
+  background-color: var(--primary) !important;
+}
+
+.light .monaco-editor .selected-text {
+  background-color: var(--primary-light) !important;
+}
+
+/* Dark theme adjustments */
+.vs-dark .monaco-editor .cursor {
+  background-color: var(--primary) !important;
+}
+
+.vs-dark .monaco-editor .selected-text {
+  background-color: rgba(0, 122, 204, 0.3) !important;
+}
+
+/* Line number styling */
+.monaco-editor .line-numbers {
+  color: var(--text-secondary) !important;
+}
+
+.dark-mode .monaco-editor .line-numbers {
+  color: #888 !important;
+}
+
+/* Editor placeholder styling */
+.monaco-editor .monaco-editor-overlaymessage {
+  color: var(--text-secondary) !important;
+}
+
+/* Loading state for Monaco */
+.editor-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: var(--monaco-bg);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Monaco Editor Container Fixes */
+.monaco-editor, 
+.monaco-editor-background, 
+.monaco-editor .inputarea.ime-input {
+  background-color: var(--monaco-bg) !important;
+}
